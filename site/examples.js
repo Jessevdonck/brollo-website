@@ -35,13 +35,21 @@ let run = 0;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, still.matches ? 0 : ms));
 const sceneVideo = (name) => stage.querySelector(`.scene[data-scene=${name}] video`);
 
+let centered = strip.children[1];
+function center(image) {
+  centered = image;
+  strip.style.transform = `translateX(${-(image.offsetLeft + image.offsetWidth / 2)}px)`;
+  return strip.style.transform;
+}
+addEventListener('resize', () => {
+  if (!strip.parentElement.hidden) center(centered);
+});
+
 async function runPhoto(current) {
-  const target = strip.querySelector('.found');
-  const end = -(target.offsetLeft + target.offsetWidth / 2);
-  const start = -(strip.children[1].offsetLeft + strip.children[1].offsetWidth / 2);
-  strip.style.transform = `translateX(${end}px)`;
+  const start = center(strip.children[1]);
+  const end = center(strip.querySelector('.found'));
   if (!still.matches) {
-    await strip.animate([{ transform: `translateX(${start}px)` }, { transform: `translateX(${end}px)` }], { duration: 2200, easing: 'cubic-bezier(0.5, 0, 0.15, 1)' }).finished;
+    await strip.animate([{ transform: start }, { transform: end }], { duration: 2200, easing: 'cubic-bezier(0.5, 0, 0.15, 1)' }).finished;
   }
   return current === run;
 }
@@ -87,7 +95,7 @@ async function playScene(name) {
   for (const video of stage.querySelectorAll('video')) video.pause();
   stage.classList.remove('found');
   byId('caption').textContent = '';
-  if (name === 'photo') strip.style.transform = `translateX(${-(strip.children[1].offsetLeft + strip.children[1].offsetWidth / 2)}px)`;
+  if (name === 'photo') center(strip.children[1]);
 
   for (let length = still.matches ? scene.query.length : 0; length <= scene.query.length; length++) {
     byId('typed').textContent = scene.query.slice(0, length);
