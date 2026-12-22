@@ -18,18 +18,15 @@
   <h1>Connect an AI assistant</h1>
   <p class="lead">Your assistant can then answer questions such as “Find the video where we sang happy birthday”. It can look at your library but not change anything.</p>
 
-  <p>Start Brollo first and keep it open. Every app below needs this address:</p>
+  <p>Start Brollo first and keep it open. If an app asks for an address, use this one:</p>
   <div class="copy"><pre><code>http://localhost:5210/mcp</code></pre><button class="button small" type="button">Copy</button></div>
 
   <h2>Before you connect</h2>
   <p>Brollo itself never sends your files or searches anywhere, but most assistants run in the cloud. The names, texts and images they ask for go to the company behind them. With LM Studio, the model runs on your own PC, so everything stays there.</p>
 
   <h2>LM Studio</h2>
-  <ol>
-    <li>Open the <b>Program</b> tab on the right.</li>
-    <li>Choose <b>Install</b>, then <b>Edit mcp.json</b>.</li>
-    <li>Paste this and save. If the file already lists other servers, add only the <code>brollo</code> line to them.</li>
-  </ol>
+  <a class="button small" href="lmstudio://add_mcp?name=brollo&amp;config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjUyMTAvbWNwIn0%3D">Add to LM Studio</a>
+  <p>LM Studio opens and asks you to confirm. If nothing happens, open the <b>Program</b> tab on the right, choose <b>Install</b>, then <b>Edit mcp.json</b>, and paste this. If the file already lists other servers, add only the <code>brollo</code> line to them.</p>
   <div class="copy"><pre><code>{
   "mcpServers": {
     "brollo": { "url": "http://localhost:5210/mcp" }
@@ -37,21 +34,13 @@
 }</code></pre><button class="button small" type="button">Copy</button></div>
 
   <h2>Claude for desktop</h2>
+  <a class="button small" href="https://github.com/Jessevdonck/brollo/releases/latest/download/Brollo.mcpb">Download the extension</a>
   <ol>
-    <li>Install <a href="https://nodejs.org">Node.js</a> if you do not have it yet. Claude uses it to reach Brollo.</li>
-    <li>Open <b>Settings</b>, then <b>Developer</b>, and choose <b>Edit Config</b>.</li>
-    <li>Open the file <code>claude_desktop_config.json</code>, paste this and save. If the file already has text in it, add only the <code>brollo</code> part, inside <code>mcpServers</code>.</li>
-    <li>Quit Claude completely, also from the icon next to the clock, and open it again.</li>
+    <li>Open <b>Settings</b>, then <b>Desktop app</b>, and choose <b>Manage</b> next to <b>Extensions</b>.</li>
+    <li>Choose <b>Advanced settings</b>, then <b>Install Extension</b>.</li>
+    <li>Pick the file <code>Brollo.mcpb</code> you downloaded and confirm.</li>
   </ol>
-  <div class="copy"><pre><code>{
-  "mcpServers": {
-    "brollo": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote@0.19.0", "http://localhost:5210/mcp"]
-    }
-  }
-}</code></pre><button class="button small" type="button">Copy</button></div>
-  <p>Claude in the browser cannot reach Brollo, because it does not run on your PC.</p>
+  <p>Brollo has to be running when you ask something. Claude in the browser cannot reach Brollo, because it does not run on your PC.</p>
 
   <h2>Claude Code</h2>
   <p>Run this once:</p>
@@ -66,14 +55,12 @@
   <p>ChatGPT in the browser cannot reach Brollo, because it does not run on your PC.</p>
 
   <h2>VS Code with Copilot</h2>
-  <ol>
-    <li>Press <b>Ctrl+Shift+P</b> and run <b>MCP: Add Server</b>.</li>
-    <li>Choose <b>HTTP</b>, paste the address and name it <code>brollo</code>.</li>
-    <li>Choose <b>Global</b>, so it works in every folder. If it asks which one, choose <b>Copilot Global</b>.</li>
-  </ol>
+  <a class="button small" href="vscode:mcp/install?%7B%22name%22%3A%22brollo%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22http%3A%2F%2Flocalhost%3A5210%2Fmcp%22%7D">Add to VS Code</a>
+  <p>VS Code opens and shows Brollo. Choose <b>Install</b> there. If nothing happens, press <b>Ctrl+Shift+P</b>, run <b>MCP: Add Server</b>, choose <b>HTTP</b>, paste the address and name it <code>brollo</code>. Choose <b>Global</b>, so it works in every folder.</p>
 
   <h2>Cursor, now Grok Build</h2>
-  <p>Open the file <code>.cursor\mcp.json</code> in your user folder, or create it, and paste the same text as for LM Studio.</p>
+  <a class="button small" href="cursor://anysphere.cursor-deeplink/mcp/install?name=brollo&amp;config=eyJ1cmwiOiJodHRwOi8vbG9jYWxob3N0OjUyMTAvbWNwIn0%3D">Add to Cursor</a>
+  <p>The app opens and asks you to confirm. If nothing happens, open the file <code>.cursor\mcp.json</code> in your user folder, or create it, and paste the same text as for LM Studio.</p>
 
   <h2>Gemini CLI</h2>
   <p>Run this once:</p>

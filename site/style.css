@@ -151,6 +151,7 @@ footer { padding-block: 32px; color: var(--text-secondary); font-size: 0.9375rem
 .guide h2 { margin-top: 48px; font-size: 1.5rem; }
 .guide p, .guide ol { margin: 12px 0 0; }
 .guide ol { padding-left: 1.3em; }
+.guide > .button { margin-top: 16px; }
 .guide li + li { margin-top: 6px; }
 .guide code { font: 0.9375em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 .copy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 8px 8px 8px 20px; border-radius: 18px; background: var(--surface); }
