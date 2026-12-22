@@ -14,17 +14,23 @@ permissions:
 concurrency: pages
 
 jobs:
-  publish:
+  upload:
     # Skipped until GitHub Pages is turned on in the settings.
     if: github.event.repository.has_pages
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  # A separate job, so a failed one can run again without a second upload.
+  publish:
+    needs: upload
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
