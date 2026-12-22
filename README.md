@@ -8,3 +8,8 @@ build step.
   latest version and its file, and uses the fixed address if that fails.
 - `.github/workflows/site.yml` puts `site` on GitHub Pages after every change on `main`.
 - [Sources of the photos, videos and sound](site/SOURCES.md)
+
+## License
+
+The code has the [MIT license](LICENSE). That does not cover the photos, videos and sound in `site`: those have
+[their own sources and licenses](site/SOURCES.md).
