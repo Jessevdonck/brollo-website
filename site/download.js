@@ -63,7 +63,7 @@ function startDownload() {
 
 function openDialog() {
   const ready = Boolean(config.download);
-  get('again').hidden = get('back').hidden = !ready;
+  get('again').hidden = get('back').hidden = get('warning').hidden = !ready;
   if (ready) {
     updateChoice();
     show('choose', 'Pay what you want');
