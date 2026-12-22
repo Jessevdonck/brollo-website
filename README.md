@@ -4,6 +4,7 @@ The download page of [Brollo](https://github.com/Jessevdonck/brollo). It is plai
 build step.
 
 - `site` has the page. Open `site/index.html` in a browser to see it.
-- `site/config.js` has the download address and the amounts.
+- `site/config.js` has the download address and the amounts. The page asks GitHub for the
+  latest version and its file, and uses the fixed address if that fails.
 - `.github/workflows/site.yml` puts `site` on GitHub Pages after every change on `main`.
 - [Sources of the photos, videos and sound](site/SOURCES.md)

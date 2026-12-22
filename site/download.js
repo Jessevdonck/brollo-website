@@ -5,6 +5,20 @@ for (const link of document.querySelectorAll('[data-github]')) link.href = confi
 // Umami may be missing or blocked.
 const track = (name) => window.umami?.track(name);
 
+let download = config.download;
+
+async function findLatest() {
+  const response = await fetch(config.release);
+  if (!response.ok) return;
+  const release = await response.json();
+  const version = release.tag_name.replace(/^v/, '');
+  for (const line of document.querySelectorAll('[data-version]')) line.textContent = `Version ${version}`;
+  const setup = release.assets.find((asset) => asset.name === `Brollo-Setup-${version}.exe`);
+  if (setup) download = setup.browser_download_url;
+}
+// Without an answer, the page keeps the fixed download address.
+findLatest().catch(() => {});
+
 const dialog = get('dialog');
 const pay = get('pay');
 const money = (amount) => config.currency + amount;
@@ -56,7 +70,7 @@ function show(step, title) {
 function startDownload() {
   get('again').textContent = 'Start it again';
   track('download-start');
-  location.href = config.download;
+  location.href = download;
   get('done-text').textContent = 'If nothing happens, start it again.';
   show('done', 'Your download has started');
 }
