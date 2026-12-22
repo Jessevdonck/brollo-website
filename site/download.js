@@ -12,7 +12,10 @@ async function findLatest() {
   if (!response.ok) return;
   const release = await response.json();
   const version = release.tag_name.replace(/^v/, '');
-  for (const line of document.querySelectorAll('[data-version]')) line.textContent = `Version ${version}`;
+  for (const link of document.querySelectorAll('[data-version]')) {
+    link.textContent = `Version ${version}`;
+    link.hidden = false;
+  }
   const setup = release.assets.find((asset) => asset.name === `Brollo-Setup-${version}.exe`);
   if (setup) download = setup.browser_download_url;
 }

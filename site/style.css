@@ -72,6 +72,7 @@ button { border: 0; background: none; cursor: pointer; }
 .tries button:hover { color: var(--text); text-decoration-color: currentColor; }
 
 .note.version { min-height: 1.5em; margin-top: 10px; }
+.version a:not(:hover) { text-decoration-color: var(--surface-strong); }
 .size { max-width: 34em; margin: 6px auto 0; text-wrap: pretty; }
 .app { margin-top: 48px; padding: 20px; border-radius: 20px; background: var(--background); box-shadow: 0 0 0 1px var(--surface-strong), 0 24px 60px rgb(0 0 0 / 0.14); text-align: left; }
 .app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
