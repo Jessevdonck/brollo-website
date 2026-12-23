@@ -34,10 +34,19 @@ if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) 
   <section class="hero wrap">
     <h1>You took the photo.<br>Now find it.</h1>
     <p class="lead">Type what you remember. Brollo looks through your photos and videos and shows you the moment. It is free and runs on your own Windows PC.</p>
-    <button class="button" type="button" data-download>Download for Windows</button>
+    <div class="get">
+      <button class="button" type="button" data-download>Download for Windows</button>
+      <div id="info">
+        <button class="icon" id="info-button" type="button" aria-label="About this download" aria-expanded="false" aria-controls="info-text"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></button>
+        <div class="info-text" id="info-text" hidden>
+          <div>
+            <p>For 64-bit Windows. The setup is 166 MB. When you first open Brollo, it downloads at least 1.5 GB more.</p>
+            <p>Windows may show a warning, because Brollo is not signed yet. Choose <b>More info</b>, then <b>Run anyway</b>. The <a data-github href="https://github.com/">source code</a> is public.</p>
+          </div>
+        </div>
+      </div>
+    </div>
     <p class="note version"><a data-version href="https://github.com/Jessevdonck/brollo/releases" title="Release notes" hidden></a></p>
-    <p class="note size">For 64-bit Windows. The setup is 166 MB. When you first open Brollo, it downloads at least 1.5 GB more.</p>
-    <p class="note size">Windows may show a warning, because Brollo is not signed yet. Choose <b>More info</b>, then <b>Run anyway</b>. The <a data-github href="https://github.com/">source code</a> is public.</p>
 
     <div class="app">
       <div class="app-bar">
@@ -140,5 +149,6 @@ if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) 
 <script src="demo.js"></script>
 <script src="examples.js"></script>
 <script src="download.js"></script>
+<script src="info.js"></script>
 </body>
 </html>
