@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brollo.jessevdonck.com/sitemap.xml
