@@ -73,7 +73,13 @@ button { border: 0; background: none; cursor: pointer; }
 
 .note.version { min-height: 1.5em; margin-top: 10px; }
 .version a:not(:hover) { text-decoration-color: var(--surface-strong); }
-.size { max-width: 34em; margin: 6px auto 0; text-wrap: pretty; }
+
+.get { position: relative; width: fit-content; margin-inline: auto; }
+.get .icon { position: absolute; inset: 0 auto 0 100%; height: 100%; padding: 0; color: var(--text-secondary); }
+.get .icon svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.info-text { position: absolute; z-index: 1; top: 100%; left: 50%; width: min(420px, 100vw - 40px); padding-top: 8px; translate: -50%; font-size: 0.9375rem; text-align: left; }
+.info-text div { display: grid; gap: 10px; padding: 18px 20px; border-radius: 18px; background: var(--background); box-shadow: 0 0 0 1px var(--surface-strong), 0 12px 32px rgb(0 0 0 / 0.18); }
+
 .app { margin-top: 48px; padding: 20px; border-radius: 20px; background: var(--background); box-shadow: 0 0 0 1px var(--surface-strong), 0 24px 60px rgb(0 0 0 / 0.14); text-align: left; }
 .app-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .search { display: flex; flex: 1 1 260px; align-items: center; gap: 10px; max-width: 420px; height: 46px; padding: 0 4px 0 14px; border-radius: 23px; background: var(--surface-strong); }
