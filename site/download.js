@@ -3,9 +3,31 @@ const config = window.site;
 for (const link of document.querySelectorAll('[data-github]')) link.href = config.github;
 
 // Umami may be missing or blocked.
-const track = (name) => window.umami?.track(name);
+const track = (name, data) => window.umami?.track(name, data);
 
-let download = config.download;
+const downloads = Object.fromEntries(Object.entries(config.systems).map(([id, system]) => [id, system.download]));
+
+// An iPad says that it is a Mac, but a Mac has no touch screen.
+let system = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? 'mac' : 'windows';
+
+function showSystem() {
+  const other = system === 'mac' ? 'windows' : 'mac';
+  for (const button of document.querySelectorAll('[data-named]')) {
+    button.textContent = `Download for ${config.systems[system].name}`;
+  }
+  for (const button of document.querySelectorAll('[data-other-system]')) {
+    button.textContent = `Get it for ${config.systems[other].name}`;
+  }
+  for (const text of document.querySelectorAll('[data-system]')) text.hidden = text.dataset.system !== system;
+}
+showSystem();
+
+for (const button of document.querySelectorAll('[data-other-system]')) {
+  button.addEventListener('click', () => {
+    system = system === 'mac' ? 'windows' : 'mac';
+    showSystem();
+  });
+}
 
 async function findLatest() {
   const response = await fetch(config.release);
@@ -16,10 +38,12 @@ async function findLatest() {
     link.textContent = `Version ${version}`;
     link.hidden = false;
   }
-  const setup = release.assets.find((asset) => asset.name === `Brollo-Setup-${version}.exe`);
-  if (setup) download = setup.browser_download_url;
+  for (const [id, { file }] of Object.entries(config.systems)) {
+    const asset = release.assets.find(({ name }) => name === file.replace('{version}', version));
+    if (asset) downloads[id] = asset.browser_download_url;
+  }
 }
-// Without an answer, the page keeps the fixed download address.
+// Without an answer, the page keeps the fixed download addresses.
 findLatest().catch(() => {});
 
 const dialog = get('dialog');
@@ -72,22 +96,15 @@ function show(step, title) {
 
 function startDownload() {
   get('again').textContent = 'Start it again';
-  track('download-start');
-  location.href = download;
+  track('download-start', { system });
+  location.href = downloads[system];
   get('done-text').textContent = 'If nothing happens, start it again.';
   show('done', 'Your download has started');
 }
 
 function openDialog() {
-  const ready = Boolean(config.download);
-  get('again').hidden = get('back').hidden = get('warning').hidden = !ready;
-  if (ready) {
-    updateChoice();
-    show('choose', 'Pay what you want');
-  } else {
-    get('done-text').textContent = 'The first version of Brollo is not out yet. Come back soon.';
-    show('done', 'Almost ready');
-  }
+  updateChoice();
+  show('choose', 'Pay what you want');
   dialog.showModal();
   track('download-click');
 }
