@@ -12,7 +12,7 @@ function showInfo(open) {
 info.addEventListener('pointerenter', (event) => {
   if (event.pointerType === 'mouse') showInfo(true);
 });
-// The wait lets the mouse cross the download button on its way to the link.
+// The wait lets the mouse cross the gap on its way to the link.
 info.addEventListener('pointerleave', (event) => {
   if (event.pointerType === 'mouse') closing = setTimeout(showInfo, 300, false);
 });

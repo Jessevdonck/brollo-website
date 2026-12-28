@@ -71,11 +71,14 @@ button { border: 0; background: none; cursor: pointer; }
 .tries button { min-height: 44px; padding: 0; text-decoration: underline; text-decoration-color: var(--surface-strong); text-underline-offset: 4px; }
 .tries button:hover { color: var(--text); text-decoration-color: currentColor; }
 
-.note.version { min-height: 1.5em; margin-top: 10px; }
 .version a:not(:hover) { text-decoration-color: var(--surface-strong); }
 
-.get { position: relative; width: fit-content; margin-inline: auto; }
-.get .icon { position: absolute; inset: 0 auto 0 100%; height: 100%; padding: 0; color: var(--text-secondary); }
+.downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: fit-content; margin-inline: auto; }
+.downloads .button { min-height: 56px; border-radius: 28px; white-space: pre; }
+.get { position: relative; }
+.below { display: flex; align-items: center; justify-content: center; margin-top: 6px; }
+.get .icon { padding: 0; color: var(--text-secondary); }
+.get .icon svg { width: 22px; }
 .get .icon svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .info-text { position: absolute; z-index: 1; top: 100%; left: 50%; width: min(420px, 100vw - 40px); padding-top: 8px; translate: -50%; font-size: 0.9375rem; text-align: left; }
 .info-text div { display: grid; gap: 10px; padding: 18px 20px; border-radius: 18px; background: var(--background); box-shadow: 0 0 0 1px var(--surface-strong), 0 12px 32px rgb(0 0 0 / 0.18); }
@@ -149,7 +152,8 @@ button { border: 0; background: none; cursor: pointer; }
 .private p + p { color: var(--text-secondary); }
 
 .end h2 { margin: 0 0 28px; }
-.end p { margin-top: 24px; color: var(--text-secondary); }
+.end p { margin-top: 16px; color: var(--text-secondary); }
+.end .version { min-height: 1.5em; }
 
 footer { padding-block: 32px; color: var(--text-secondary); font-size: 0.9375rem; }
 
@@ -200,6 +204,12 @@ fieldset input:focus-visible + span { outline: 3px solid light-dark(#8e8e93, #a1
   dialog { padding: 24px; }
   .bar nav { gap: 14px; }
   .button.small { padding-inline: 16px; }
+}
+
+@media (max-width: 540px) {
+  .downloads { width: 100%; }
+  .downloads .button { display: grid; min-height: 64px; padding-inline: 12px; border-radius: 20px; font-size: 1.1875rem; line-height: 1.25; }
+  .downloads span { font-size: 0.8125rem; font-weight: 400; }
 }
 
 @media (prefers-reduced-motion: reduce) {

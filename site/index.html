@@ -60,22 +60,24 @@ if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) 
     <h1>You took the photo.<br>Now find it.</h1>
     <p class="lead">Type what you remember. Brollo looks through your photos and videos and shows you the moment. It is free and runs on your own computer.</p>
     <div class="get">
-      <button class="button" type="button" data-download data-named>Download for Windows</button>
-      <div id="info">
-        <button class="icon" id="info-button" type="button" aria-label="About this download" aria-expanded="false" aria-controls="info-text"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></button>
-        <div class="info-text" id="info-text" hidden>
-          <div>
-            <p data-system="windows">For 64-bit Windows. The setup is 166 MB. When you first open Brollo, it downloads at least 1.5 GB more.</p>
-            <p data-system="windows">Windows may show a warning, because Brollo is not signed yet. Choose <b>More info</b>, then <b>Run anyway</b>. The <a data-github href="https://github.com/">source code</a> is public.</p>
-            <p data-system="mac" hidden>For a Mac with an Apple chip (M1 or newer) and macOS 15 or later. The download is 96 MB. When you first open Brollo, it downloads at least 1.5 GB more.</p>
-            <p data-system="mac" hidden>Brollo searches folders. To search photos that are in the Photos app, export them to a folder first.</p>
-            <p data-system="mac" hidden>macOS blocks Brollo the first time, because Apple has not checked it. The steps to open it are shown with the download. The <a data-github href="https://github.com/">source code</a> is public.</p>
+      <div class="downloads">
+        <button class="button" type="button" data-download="windows"><span>Download for </span>Windows</button>
+        <button class="button" type="button" data-download="mac"><span>Download for </span>Mac</button>
+      </div>
+      <div class="below">
+        <p class="note version"><a data-version href="https://github.com/Jessevdonck/brollo/releases" title="Release notes" hidden></a></p>
+        <div id="info">
+          <button class="icon" id="info-button" type="button" aria-label="About this download" aria-expanded="false" aria-controls="info-text"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></button>
+          <div class="info-text" id="info-text" hidden>
+            <div>
+              <p><b>Windows:</b> 64-bit. The setup is 166 MB. Windows may show a warning, because Brollo is not signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+              <p><b>Mac:</b> an Apple chip (M1 or newer) and macOS 15 or later. The download is 96 MB. macOS blocks Brollo the first time, because Apple has not checked it. The steps to open it are shown with the download. To search photos that are in the Photos app, export them to a folder first.</p>
+              <p>When you first open Brollo, it downloads at least 1.5 GB more. The <a data-github href="https://github.com/">source code</a> is public.</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
-    <p class="note version"><a data-version href="https://github.com/Jessevdonck/brollo/releases" title="Release notes" hidden></a></p>
-    <p class="note"><button class="link" type="button" data-other-system>Get it for Mac</button></p>
 
     <div class="app">
       <div class="app-bar">
@@ -139,7 +141,10 @@ if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) 
   <section class="band end">
     <div class="wrap">
       <h2>Describe it. Find it.</h2>
-      <button class="button" type="button" data-download data-named>Download for Windows</button>
+      <div class="downloads">
+        <button class="button" type="button" data-download="windows"><span>Download for </span>Windows</button>
+        <button class="button" type="button" data-download="mac"><span>Download for </span>Mac</button>
+      </div>
       <p class="note version"><a data-version href="https://github.com/Jessevdonck/brollo/releases" title="Release notes" hidden></a></p>
       <p>Rather run it from the source? <a data-github href="https://github.com/">The steps are on GitHub</a>.</p>
     </div>
@@ -162,7 +167,7 @@ if (location.protocol !== 'file:' && location.pathname.endsWith('/index.html')) 
       <input id="other" type="number" inputmode="numeric" min="1" max="1000" step="1">
     </label>
     <a class="button wide" id="pay" target="_blank" rel="noopener"></a>
-    <button class="button wide" id="free" type="button">Download</button>
+    <button class="button wide" id="free" type="button"></button>
     <p class="note" id="hint"></p>
   </form>
 
