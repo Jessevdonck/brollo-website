@@ -7,27 +7,9 @@ const track = (name, data) => window.umami?.track(name, data);
 
 const downloads = Object.fromEntries(Object.entries(config.systems).map(([id, system]) => [id, system.download]));
 
-// An iPad says that it is a Mac, but a Mac has no touch screen.
-let system = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? 'mac' : 'windows';
-
-function showSystem() {
-  const other = system === 'mac' ? 'windows' : 'mac';
-  for (const button of document.querySelectorAll('[data-named]')) {
-    button.textContent = `Download for ${config.systems[system].name}`;
-  }
-  for (const button of document.querySelectorAll('[data-other-system]')) {
-    button.textContent = `Get it for ${config.systems[other].name}`;
-  }
-  for (const text of document.querySelectorAll('[data-system]')) text.hidden = text.dataset.system !== system;
-}
-showSystem();
-
-for (const button of document.querySelectorAll('[data-other-system]')) {
-  button.addEventListener('click', () => {
-    system = system === 'mac' ? 'windows' : 'mac';
-    showSystem();
-  });
-}
+// For a button that does not name a system. An iPad says that it is a Mac, but a Mac has no touch screen.
+const visitorSystem = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? 'mac' : 'windows';
+let system = visitorSystem;
 
 async function findLatest() {
   const response = await fetch(config.release);
@@ -102,11 +84,14 @@ function startDownload() {
   show('done', 'Your download has started');
 }
 
-function openDialog() {
+function openDialog(chosenSystem) {
+  system = chosenSystem;
+  get('free').textContent = `Download for ${config.systems[system].name}`;
+  for (const text of document.querySelectorAll('[data-system]')) text.hidden = text.dataset.system !== system;
   updateChoice();
   show('choose', 'Pay what you want');
   dialog.showModal();
-  track('download-click');
+  track('download-click', { system });
 }
 
 get('choose').addEventListener('input', updateChoice);
@@ -126,12 +111,12 @@ pay.addEventListener('click', () => {
   get('done-text').textContent = config.kofi
     ? 'Finish on Ko-fi in the other tab. You can download Brollo now or afterwards.'
     : 'Giving through Ko-fi is not possible yet. You can already download Brollo.';
-  get('again').textContent = 'Download Brollo';
+  get('again').textContent = `Download for ${config.systems[system].name}`;
   show('done', config.kofi ? 'Thank you' : 'Not open yet');
 });
 
 for (const button of document.querySelectorAll('[data-download]')) {
-  button.addEventListener('click', openDialog);
+  button.addEventListener('click', () => openDialog(button.dataset.download || visitorSystem));
 }
 get('close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => {
