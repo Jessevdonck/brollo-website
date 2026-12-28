@@ -171,6 +171,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.6); }
 dialog h2 { font-size: 1.625rem; padding-right: 40px; outline: none; }
 dialog p { margin-top: 10px; }
 dialog .button { margin-top: 20px; }
+dialog ol { display: grid; gap: 6px; margin-top: 10px; padding-left: 1.4em; }
 .close { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
 .close:hover { background: var(--surface); }
 .close svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
